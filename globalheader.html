@@ -1,0 +1,139 @@
+<!-- Include for DokuWiki site wide top bar -->
+<style>
+    /* invisible by default */
+    #global__header {
+        display: none;
+    }
+
+    /* Global header default styles */
+    @media screen {
+        #global__header {
+            all: initial; /* reset all inherited styles */
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            text-align: left;
+            vertical-align: middle;
+            line-height: 1.5;
+
+            background-color: #333;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            margin: 0;
+            padding: 5px 20px;
+            box-sizing: border-box;
+
+            white-space: nowrap;
+            overflow: hidden;
+
+            font-family: sans-serif;
+
+
+            /* reset child element styles */
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            /* hide heading for accessibility */
+            h2 {
+                position: absolute;
+                left: -99999em;
+                top: 0;
+                overflow: hidden;
+                display: inline;
+            }
+
+            /* style the link list */
+            ul {
+                list-style: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px 20px;
+            }
+
+            /* link and button styles */
+            a, .button {
+                color: #bbb;
+                text-decoration: none;
+                font-weight: normal;
+                cursor: pointer;
+                border: none;
+                font-size: 14px;
+
+                &:hover,
+                &:active,
+                &:focus {
+                    color: #fff;
+                    text-decoration: underline;
+                }
+            }
+
+            /* form styles */
+            input {
+                background: transparent;
+                border: 1px solid #bbb;
+                color: #fff;
+                box-shadow: none;
+                border-radius: 2px;
+                padding: 1px 0 1px 0;
+                height: auto;
+            }
+        }
+    }
+
+    /* Positioning for larger screens */
+    @media screen and (min-width: 800px) {
+        /* global header at the top */
+        #global__header {
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        /* make room for the header */
+        body {
+            padding-top: 30px;
+        }
+
+        /* for codesearch.dokuwiki.org */
+        #whole_header {
+            top: 30px !important;
+        }
+
+        /* for www.dokuwiki.org */
+        #dokuwiki__header {
+            padding-top: 3em;
+        }
+
+        /* for www.dokuwiki.org */
+        #dokuwiki__usertools {
+            top: 3em;
+        }
+    }
+</style>
+
+<section id="global__header">
+    <h2>Global DokuWiki Links</h2>
+
+    <ul>
+        <li><a href="https://download.dokuwiki.org" title="Download the latest release" target="_top">Download</a></li>
+        <li><a href="https://www.dokuwiki.org" title="Read the DokuWiki documentation" target="_top">Wiki</a></li>
+        <li><a href="https://forum.dokuwiki.org" title="Ask questions in the DokuWiki forum" target="_top">Forum</a></li>
+        <li><a href="https://irc.dokuwiki.org" title="Check IRC chat logs or join the chat" target="_top">IRC</a></li>
+        <li><a href="https://github.com/splitbrain/dokuwiki/issues" title="Report and track bugs" target="_top">Bugs</a></li>
+        <li><a href="https://translate.dokuwiki.org/" title="Help translating the DokuWiki interface" target="_top">Translate</a></li>
+        <li><a href="https://github.com/splitbrain/dokuwiki" title="Access the most recent git commits" target="_top">Git</a></li>
+        <li><a href="https://xref.dokuwiki.org/reference/dokuwiki/" title="Cross-Reference of the DokuWiki source code" target="_top">XRef</a></li>
+        <li><a href="https://codesearch.dokuwiki.org/" title="Search through the sources of DokuWiki, plugins and templates" target="_top">Code Search</a></li>
+    </ul>
+
+    <form method="get" action="https://search.dokuwiki.org/" target="_top">
+        <input type="text" name="q" title="Search all DokuWiki sites at once" placeholder="Search Terms..." />
+        <input type="submit" title="Search all DokuWiki sites at once" value="Search" class="button"/>
+    </form>
+</section>
+<!-- end of DokuWiki top bar include -->
